@@ -10,6 +10,7 @@
 * is started when location recording is started
 * continuously receives Location fixes from the Android system by registering [LocationListener](https://developer.android.com/reference/android/location/LocationListener)s
 * holds `currentBestLocation`
+* when a recording is active `currentBestLocation` is periodically evaluated and if good enough saved to a track.
 
 ### LocationHelper.isBetterLocation
 * function that compares the quality of two locations to determine `currentBestLocation`
@@ -31,6 +32,7 @@ return when {
 
 ### TrackHelper.addWayPointToTrack
 * adds a location to a track if the following conditions are met: isRecentEnough && isAccurateEnough && isDifferentEnough
+* this is necessary because sometimes `currentBestLocation` is not good enough to be added to a track - for example when exiting a building or tunnel. Locations coming from the Network providers can sometimes be very bad, they are often several hundred meters off.
 * relevant code
 ```
 val shouldBeAdded: Boolean = (LocationHelper.isRecentEnough(location) &&
