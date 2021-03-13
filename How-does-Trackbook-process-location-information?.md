@@ -10,7 +10,7 @@
 * is started when location recording is started
 * continuously receives Location fixes from the Android system by registering [LocationListener](https://developer.android.com/reference/android/location/LocationListener)s
 * holds `currentBestLocation`
-* when a recording is active `currentBestLocation` is periodically evaluated and if good enough saved to a track.
+* when a recording is active, `currentBestLocation` is periodically evaluated and, if good enough, saved to a track.
 
 ### LocationHelper.isBetterLocation
 * function that compares the quality of two locations to determine `currentBestLocation`
